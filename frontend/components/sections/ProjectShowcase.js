@@ -2,6 +2,14 @@ import Button from '@/components/ui/Button';
 
 const projects = [
   {
+    title: ' PixelQ: A Hardened Image Pipeline in Docker Compose',
+    description:
+      'Uploads become three WebP sizes through a BullMQ queue and workers. Containers run read-only with no internet for the api and workers, and CI scans and publishes every image.',
+    tags: ['Docker Compose', 'Node.js', 'BullMQ', 'GitHub Actions'],
+    github: 'https://github.com/bugfinn/pixelq',
+    live: null,
+  },
+  {
     title: 'Serverless Blog Engine',
     description:
       'A fully serverless blog backend built on AWS Lambda + DynamoDB with native Function URLs. No API Gateway, zero cold-start cost, and permanently free at personal traffic scale.',
@@ -30,22 +38,6 @@ const projects = [
       'Slack Webhooks',
     ],
     github: 'https://github.com/bugfinn/finopsguard',
-  },
-  {
-    title: 'Figma-to-Code E-Commerce Landing Page',
-    description:
-      'A pixel-perfect e-commerce website built with React, replicating a professional Figma design with exact precision.',
-    tags: ['React 19', 'React Router DOM', 'CSS3', 'Lucide React'],
-    github: 'https://github.com/bugfinn/Figma-to-Code-E-Commerce-Landing-Page',
-    live: 'https://practsite-react-wu57.vercel.app',
-  },
-  {
-    title: 'Task Management Web Application',
-    description:
-      'A modular, responsive task management web application featuring dark mode, task filtering, and persistent local storage. Engineered with vanilla JavaScript (ES6) and modular CSS to ensure high performance and clean architecture.',
-    tags: ['HTML5', 'JavaScript (ES6 modules) ', 'Local Storage API', 'CSS3'],
-    github: 'https://github.com/bugfinn/TO-DO-LIST',
-    live: 'https://bugfinn.github.io/TO-DO-LIST',
   },
 ];
 
