@@ -28,5 +28,5 @@ export default function ViewCounter() {
 
   if (viewCount === null) return null
 
-  return <span>{' | views: ' + viewCount.toLocaleString()}</span>
+  return <span>{' · ' + viewCount.toLocaleString() + ' views'}</span>
 }

@@ -3,9 +3,9 @@ import { getBlogPost } from '@/lib/api';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
-import rehypeSlug from 'rehype-slug'; // add
-import { extractHeadings } from '@/lib/extractHeadings'; // add
-import TableOfContents from '@/components/ui/TableOfContents'; // add// <-- 1. Imported the parser
+import rehypeSlug from 'rehype-slug'; 
+import { extractHeadings } from '@/lib/extractHeadings'; 
+import TableOfContents from '@/components/ui/TableOfContents'; 
 
 export default async function BlogPostPage({ params }) {
   const resolvedParams = await params;
@@ -24,24 +24,10 @@ export default async function BlogPostPage({ params }) {
   });
   const headings = extractHeadings(post.Content);
   return (
-    <div
-      style={{ maxWidth: '720px', margin: '0 auto', padding: '64px 24px 80px' }}
-    >
+    <div>
       {/* Back link */}
-      <Link
-        href="/blog"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '6px',
-          fontSize: '16px',
-          fontWeight: '500',
-          color: 'var(--text-2)',
-          textDecoration: 'none',
-          marginBottom: '40px',
-        }}
-      >
-        ← Back to Blog
+      <Link href="/blog" className="s-link mb-8 inline-block">
+        ← Writing
       </Link>
       {post.CoverImage && (
         <div
@@ -88,10 +74,10 @@ export default async function BlogPostPage({ params }) {
         </p>
         <h1
           style={{
-            fontSize: 'clamp(24px, 4vw, 36px)',
-            fontWeight: '800',
-            letterSpacing: '-0.025em',
-            lineHeight: '1.2',
+            fontSize: '24px',
+            fontWeight: '500',
+            letterSpacing: '-0.01em',
+            lineHeight: '1.25',
             color: 'var(--text-1)',
           }}
         >
@@ -100,7 +86,7 @@ export default async function BlogPostPage({ params }) {
         {post.Summary && (
           <p
             style={{
-              fontSize: '16px',
+              fontSize: '14px',
               color: 'var(--text-2)',
               lineHeight: '1.7',
               marginTop: '16px',
@@ -116,9 +102,9 @@ export default async function BlogPostPage({ params }) {
       <div
         className="markdown-content"
         style={{
-          fontSize: '15px',
+          fontSize: '14px',
           color: 'var(--text-2)',
-          lineHeight: '1.85',
+          lineHeight: '1.75',
         }}
       >
         <ReactMarkdown rehypePlugins={[rehypeSlug]}>

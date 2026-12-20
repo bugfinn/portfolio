@@ -1,262 +1,107 @@
-import Image from 'next/image';
-import Button from '@/components/ui/Button';
-import { MovingBorderButton } from '@/components/ui/MovingBorder';
-import { FiDownload, FiMail } from 'react-icons/fi';
+import Link from 'next/link';
+import Dots from '@/components/ui/Dots';
 
-const timeline = [
+// Shown by year on the right. Edit freely.
+const focus = [
   {
-    year: '2024 — Present',
-    title: 'Cloud Infrastructure Engineer',
-    desc: 'Expanded focus beyond the browser to engineer scalable, zero-cost cloud architectures. I design serverless APIs with AWS Lambda and DynamoDB, configure custom VPC networks, and automate CI/CD workflows using GitHub Actions.',
+    year: '2024 – Now',
+    title: 'Cloud infrastructure',
+    desc: 'Lambda, DynamoDB, custom VPCs, CI/CD with GitHub Actions',
   },
   {
-    year: '2022 — 2024',
-    title: 'Frontend Engineer',
-    desc: 'Focused heavily on the React ecosystem. Translated pixel-perfect Figma designs into live code and built complex data dashboards using Next.js, Vite, Tailwind CSS, and component libraries like shadcn/ui.',
+    year: '2022 – 2024',
+    title: 'Frontend',
+    desc: 'React, Next.js, Tailwind CSS, design-to-code',
   },
   {
-    year: '2021 — 2022',
-    title: 'Started Web Development',
-    desc: 'Wrote my first lines of HTML and CSS and immediately got hooked. Spent this year mastering core JavaScript fundamentals before making the jump to React to start building interactive side projects.',
+    year: '2021 – 2022',
+    title: 'Started web development',
+    desc: 'HTML, CSS, core JavaScript',
   },
 ];
 
 export const metadata = {
   title: 'About — Affan',
   description:
-    'Cloud Infrastructure Engineer transitioning from frontend. AWS, Lambda, DynamoDB, CI/CD.',
+    'Software engineering student building on AWS: Lambda, DynamoDB, VPC, CI/CD. Looking for entry-level cloud infrastructure roles.',
 };
 
 export default function AboutPage() {
   return (
-    <div
-      style={{ maxWidth: '896px', margin: '0 auto', padding: '64px 24px 80px' }}
-    >
-      {/* Header Row */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '24px',
-          flexWrap: 'wrap',
-          marginBottom: '32px',
-        }}
-      >
-        <div
-          style={{
-            width: '80px',
-            height: '80px',
-            borderRadius: '50%',
-            overflow: 'hidden',
-            position: 'relative',
-            flexShrink: 0,
-            border: '2px solid var(--border)',
-          }}
-        >
-          <Image
-            src="/images/portfolio.jpeg"
-            alt="Affan"
-            fill={true}
-            style={{ objectFit: 'cover' }}
-          />
+    <>
+      <h1 className="sr-only">About</h1>
+
+      <p className="para">
+        I started in frontend with React and Next.js, then got more interested in the systems
+        underneath: how requests route, how data persists, how deployments ship without downtime.
+      </p>
+      <p className="para">
+        Right now I’m focused on AWS: Lambda, DynamoDB, IAM, VPC and EC2. I can build the frontend
+        that consumes an API and the serverless backend behind it, and I want to bring that to
+        infrastructure work.
+      </p>
+
+      <Dots />
+      <h2 className="label">Education</h2>
+      <div className="row row-between">
+        <span>
+          <b>BS Software Engineering</b>
+          <br />
+          <span className="muted">
+            Khwaja Fareed University of Engineering &amp; Information Technology
+          </span>
+        </span>
+        <span className="date">2027</span>
+      </div>
+
+      <Dots />
+      <h2 className="label">Focus</h2>
+      {focus.map((item) => (
+        <div key={item.title} className="row row-between">
+          <span>
+            <b>{item.title}</b>
+            <br />
+            <span className="muted">{item.desc}</span>
+          </span>
+          <span className="date">{item.year}</span>
         </div>
-        <div>
-          <h1
-            style={{
-              fontSize: '32px',
-              fontWeight: '800',
-              letterSpacing: '-0.02em',
-              color: 'var(--text-1)',
-              marginBottom: '4px',
-            }}
-          >
-            About Me
-          </h1>
-          <p
-            style={{
-              fontSize: '15px',
-              color: 'var(--accent)',
-              fontWeight: '500',
-            }}
-          >
-            Cloud Infrastructure Engineer
-          </p>
-        </div>
-      </div>
+      ))}
 
-      {/* Bio */}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '14px',
-          marginBottom: '36px',
-        }}
-      >
-        <p
-          style={{
-            fontSize: '16px',
-            color: 'var(--text-1)',
-            lineHeight: '1.8',
-          }}
+      <Dots />
+      <h2 className="label">Contact</h2>
+      <p className="mb-4">
+        <Link href="/contact" className="s-link">
+          Contact page
+        </Link>
+        ,{' '}
+        <a href="https://github.com/bugfinn" target="_blank" rel="noopener noreferrer" className="s-link">
+          GitHub
+        </a>
+        ,{' '}
+        <a
+          href="https://www.linkedin.com/in/affan-naveed-b2696237a/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="s-link"
         >
-          I am a Cloud Infrastructure Engineer with a deep foundation in
-          frontend development. I started with React and Next.js, and over time
-          became more interested in the systems running underneath — how
-          requests route, how data persists, how deployments happen without
-          downtime.
-        </p>
-        <p
-          style={{
-            fontSize: '16px',
-            color: 'var(--text-1)',
-            lineHeight: '1.8',
-          }}
-        >
-          Right now I am focused on AWS — Lambda, DynamoDB, IAM, VPC, and EC2. I
-          understand how to build the frontend that consumes an API and the
-          serverless backend that powers it. That full-stack awareness is what I
-          bring to infrastructure work.
-        </p>
-        <p
-          style={{
-            fontSize: '16px',
-            color: 'var(--text-1)',
-            lineHeight: '1.8',
-          }}
-        >
-          What genuinely excites me is understanding how things work at a
-          systems level — not just making them run, but knowing why they run
-          that way. That curiosity is what pushed me from frontend into cloud,
-          and it is what keeps me learning every day.
-        </p>
-      </div>
-
-      {/* CTAs */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '12px',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-        }}
-      >
-        <Button
-          href="/Affan_Naveed_Resume.pdf"
-          variant="primary"
-          size="lg"
-          download="Affan_Naveed_Resume.pdf"
-        >
-          Download Resume <FiDownload size={16} className="anim-download" />
-        </Button>
-        <MovingBorderButton href="/#contact" duration={3000} as="a">
-          <FiMail size={16} className="anim-mail" /> Contact Me
-        </MovingBorderButton>
-      </div>
-
-      {/* Timeline */}
-      <div style={{ borderTop: '1px solid var(--border)', paddingTop: '48px' }}>
-        <p
-          style={{
-            fontSize: '12px',
-            fontWeight: '700',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            color: 'var(--accent)',
-            marginBottom: '8px',
-          }}
-        >
-          Journey
-        </p>
-        <h2
-          style={{
-            fontSize: '24px',
-            fontWeight: '700',
-            letterSpacing: '-0.02em',
-            color: 'var(--text-1)',
-            marginBottom: '36px',
-          }}
-        >
-          Engineering Timeline
-        </h2>
-
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {timeline.map(function (item, i) {
-            return (
-              <div
-                key={i}
-                style={{ display: 'flex', gap: '20px', paddingBottom: '32px' }}
-              >
-                {/* Dot + Line */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '10px',
-                      height: '10px',
-                      borderRadius: '50%',
-                      backgroundColor: 'var(--accent)',
-                      marginTop: '6px',
-                      flexShrink: 0,
-                    }}
-                  />
-                  {i < timeline.length - 1 && (
-                    <div
-                      style={{
-                        width: '1px',
-                        flex: 1,
-                        backgroundColor: 'var(--border)',
-                        marginTop: '6px',
-                        minHeight: '32px',
-                      }}
-                    />
-                  )}
-                </div>
-
-                {/* Content */}
-                <div>
-                  <p
-                    style={{
-                      fontSize: '12px',
-                      fontWeight: '600',
-                      color: 'var(--accent)',
-                      marginBottom: '4px',
-                      letterSpacing: '0.02em',
-                    }}
-                  >
-                    {item.year}
-                  </p>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: '700',
-                      color: 'var(--text-1)',
-                      marginBottom: '8px',
-                    }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: '14px',
-                      color: 'var(--text-2)',
-                      lineHeight: '1.7',
-                    }}
-                  >
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+          LinkedIn
+        </a>
+        ,{' '}
+        <a href="https://x.com/AffanNaveed004" target="_blank" rel="noopener noreferrer" className="s-link">
+          X
+        </a>
+      </p>
+         <a
+  className="btn group"
+  href="/Affan_Naveed_Resume.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span>Download resume</span>
+  <span className="font-mono text-xs text-[var(--text-3)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-1)]">
+    ↗
+  </span>
+</a>
+    </>
   );
 }

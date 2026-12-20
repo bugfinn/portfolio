@@ -15,7 +15,7 @@ DynamoDB, with no managed backend platform doing the work behind the scenes.
 
 ## What's actually running
 
-- **Frontend:** Next.js 15 (App Router), Tailwind CSS v4 (CSS-first, no config
+- **Frontend:** Next.js 16 (App Router), Tailwind CSS v4 (CSS-first, no config
   file), deployed on Vercel with automatic deploys on every push to `main`
 - **Backend:** Four AWS Lambda functions, each exposed through its own native
   Function URL, no API Gateway in front
